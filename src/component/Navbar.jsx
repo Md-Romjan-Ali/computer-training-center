@@ -1,60 +1,140 @@
 "use client";
 
-import { Laptop, LogIn, UserPlus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Laptop, LogIn, Menu, UserPlus, X } from "lucide-react";
 import Link from "next/link";
 
 export default function Navbar() {
-    return (
-        <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-                <a href="#" className="group flex items-center gap-3">
-                    <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white shadow-lg shadow-blue-500/25 transition group-hover:scale-105">
-                        <Laptop className="h-6 w-6" />
-                        <span className="absolute -right-1 -top-1 flex h-3 w-3">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
-                        </span>
-                    </div>
+    const [isVisible, setIsVisible] = useState(true);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-                    <div className="flex flex-col">
-                        <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-xl font-extrabold tracking-tight text-transparent">
-                            TechAcad
-                        </span>
-                        <span className="-mt-1 text-[11px] font-bold tracking-wide text-slate-500">
+    useEffect(() => {
+        let previousScrollY = window.scrollY;
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            const scrollDifference = currentScrollY - previousScrollY;
+
+            if (currentScrollY <= 80) {
+                setIsVisible(true);
+            } else if (scrollDifference > 4) {
+                setIsVisible(false);
+                setIsMenuOpen(false);
+            } else if (scrollDifference < -4) {
+                setIsVisible(true);
+            }
+
+            previousScrollY = currentScrollY;
+        };
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    return (
+        <header
+            className={`sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"
+                }`}
+        >
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+                <Link href="/" className="group flex min-w-0 items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-white shadow-sm transition-colors group-hover:bg-blue-800">
+                        <Laptop className="h-5 w-5" />
+                    </div>
+                    <span className="flex min-w-0 flex-col">
+                        <span className="truncate text-lg font-extrabold leading-tight text-slate-900">TechAcad</span>
+                        <span className="hidden truncate text-xs font-medium text-slate-500 sm:block">
                             Computer Training Center
                         </span>
-                    </div>
-                </a>
-<div className="flex items-center gap-2">
-    <Link href={'/'} className="hover:bg-gray-300 px-3 py-1.5 rounded-2xl">
-    Home
-    </Link>
-    <Link href={'/enroll'}  className="hover:bg-gray-300 px-3 py-1.5 rounded-2xl">
-    Enroll
-    </Link>
-</div>
-                <div className="flex items-center gap-3">
-                    <button
-                        type="button"
-                        className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-blue-500 hover:text-blue-600"
-                    >
-                        <span className="inline-flex items-center gap-2">
-                            <LogIn className="h-4 w-4" />
-                            Login
-                        </span>
-                    </button>
+                    </span>
+                </Link>
 
+                <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+                    <Link
+                        href="/"
+                        className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-700"
+                    >
+                        Home
+                    </Link>
+                    <Link
+                        href="/enroll"
+                        className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-700"
+                    >
+                        Enroll
+                    </Link>
+                </nav>
+
+                <div className="hidden items-center gap-2 md:flex">
                     <button
                         type="button"
-                        className="rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:-translate-y-0.5 hover:shadow-lg"
+                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-700"
                     >
-                        <span className="inline-flex items-center gap-2">
-                            <UserPlus className="h-4 w-4" />
-                            Register
-                        </span>
+                        <LogIn className="h-4 w-4" />
+                        Login
+                    </button>
+                    <button
+                        type="button"
+                        className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+                    >
+                        <UserPlus className="h-4 w-4" />
+                        Register
                     </button>
                 </div>
+
+                <button
+                    type="button"
+                    aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={isMenuOpen}
+                    aria-controls="mobile-navigation"
+                    onClick={() => setIsMenuOpen((open) => !open)}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 md:hidden"
+                >
+                    {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
             </div>
+
+            {isMenuOpen && (
+                <nav
+                    id="mobile-navigation"
+                    aria-label="Mobile navigation"
+                    className="border-t border-slate-200 bg-white px-4 py-3 md:hidden sm:px-6"
+                >
+                    <div className="mx-auto flex max-w-7xl flex-col gap-1">
+                        <Link
+                            href="/"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                        >
+                            Home
+                        </Link>
+                        <Link
+                            href="/enroll"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                        >
+                            Enroll
+                        </Link>
+                        <div className="mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
+                            <button
+                                type="button"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-700"
+                            >
+                                <LogIn className="h-4 w-4" />
+                                Login
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-3 py-2.5 text-sm font-semibold text-white"
+                            >
+                                <UserPlus className="h-4 w-4" />
+                                Register
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            )}
         </header>
     );
 }
