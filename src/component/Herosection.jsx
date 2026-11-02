@@ -65,13 +65,13 @@ export default function Hero() {
                             </Link>
 
                             <Link
-                                href="#demo"
+                                href="registration"
                                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-semibold rounded-xl border border-slate-200 dark:border-slate-700 transition-all duration-200 active:scale-95"
                             >
                                 <div className="w-7 h-7 rounded-full bg-cyan-100 dark:bg-cyan-900/50 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
                                     <FaPlay className="w-3 h-3 ml-0.5" />
                                 </div>
-                                <span>Class Overview</span>
+                                <span>Registration Now!</span>
                             </Link>
                         </div>
 
