@@ -52,11 +52,11 @@ export default function AdmissionRegistrationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 py-10 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
-      <div className="max-w-4xl mx-auto">
+    <div className="registration-print-page min-h-screen bg-slate-50 dark:bg-slate-900 py-10 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+      <div className="registration-print-content max-w-4xl mx-auto">
 
         {/* Header / Institution Banner */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 sm:p-8 mb-8 border border-slate-100 dark:border-slate-700/60 text-center relative overflow-hidden">
+        <div className="registration-print-header bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 sm:p-8 mb-8 border border-slate-100 dark:border-slate-700/60 text-center relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-cyan-500 to-blue-600" />
 
           <Link href="/" className="inline-flex items-center gap-2 mb-3">
@@ -74,9 +74,9 @@ export default function AdmissionRegistrationPage() {
         </div>
 
         {/* Main Admission Form Card */}
-        <div className="bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-6 sm:p-10 border border-slate-100 dark:border-slate-700/60 transition-colors duration-200">
+        <div className="registration-print-card bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-6 sm:p-10 border border-slate-100 dark:border-slate-700/60 transition-colors duration-200">
 
-          <form onSubmit={handleSubmit} className="space-y-8">
+          <form onSubmit={handleSubmit} className="registration-print-form space-y-8">
 
             {/* Section 1: Course Selection */}
             <div>
@@ -421,7 +421,7 @@ export default function AdmissionRegistrationPage() {
             </div>
 
             {/* Submit Action */}
-            <div className="pt-4">
+            <div className="registration-print-actions pt-4">
               {submissionMessage && (
                 <p role="status" className="mb-4 text-sm text-slate-700 dark:text-slate-200">
                   {submissionMessage}
@@ -441,6 +441,117 @@ export default function AdmissionRegistrationPage() {
 
         </div>
       </div>
+      <style jsx global>{`
+        @page {
+          size: A4;
+          margin: 8mm;
+        }
+
+        @media print {
+          html,
+          body {
+            margin: 0 !important;
+            background: #fff !important;
+          }
+
+          body {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+
+          .registration-print-page {
+            width: 133.333% !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            background: #fff !important;
+            zoom: 0.75;
+          }
+
+          .registration-print-content {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+          }
+
+          .registration-print-header,
+          .registration-print-card {
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: #fff !important;
+          }
+
+          .registration-print-header {
+            margin: 0 0 8px !important;
+            padding: 0 0 8px !important;
+          }
+
+          .registration-print-card {
+            padding: 0 !important;
+          }
+
+          .registration-print-form {
+            gap: 0 !important;
+          }
+
+          .registration-print-page form > :not(:last-child) {
+            margin-block-end: 8px !important;
+          }
+
+          .registration-print-page .space-y-4 > :not(:last-child) {
+            margin-block-end: 5px !important;
+          }
+
+          .registration-print-page .grid {
+            column-gap: 12px !important;
+            row-gap: 5px !important;
+          }
+
+          .registration-print-page h2 {
+            margin-bottom: 5px !important;
+            padding-bottom: 3px !important;
+          }
+
+          .registration-print-page label {
+            font-size: 10px !important;
+            line-height: 1.15 !important;
+          }
+
+          .registration-print-page input,
+          .registration-print-page select,
+          .registration-print-page textarea {
+            padding: 3px 5px !important;
+            font-size: 10px !important;
+            line-height: 1.2 !important;
+          }
+
+          .registration-print-page textarea {
+            height: 32px !important;
+          }
+
+          .registration-print-page table {
+            min-width: 0 !important;
+          }
+
+          .registration-print-page th,
+          .registration-print-page td {
+            padding: 3px !important;
+          }
+
+          .registration-print-page .overflow-x-auto {
+            overflow: visible !important;
+          }
+
+          .registration-print-actions {
+            display: none !important;
+          }
+
+          .registration-print-page a {
+            color: inherit;
+            text-decoration: none;
+          }
+        }
+      `}</style>
     </div>
   );
 }
