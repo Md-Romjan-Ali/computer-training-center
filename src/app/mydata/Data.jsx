@@ -1,9 +1,13 @@
 'use client';
 
 import { useParams } from "next/navigation";
+import { useState } from "react";
 
 export default function StudentAdmissionPage({ student }) {
     const params = useParams()
+    const [photoUrl, setPhotoUrl] = useState(student?.photoUrl || "");
+    const [photoError, setPhotoError] = useState("");
+    const [photoUploading, setPhotoUploading] = useState(false);
     console.log(params, 'from student dat apage params');
     // Replace this demo data with data fetched from your server
     // const student = {
@@ -35,6 +39,40 @@ export default function StudentAdmissionPage({ student }) {
     // };
     console.log(student, 'from data page');
 
+    const handlePhotoChange = async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+            setPhotoError("Choose an image file no larger than 5 MB.");
+            return;
+        }
+
+        setPhotoError("");
+        setPhotoUploading(true);
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        try {
+            const response = await fetch("/api/upload-image", {
+                method: "POST",
+                body: formData,
+            });
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Photo upload failed.");
+            }
+
+            setPhotoUrl(result.url);
+        } catch (error) {
+            setPhotoError(error instanceof Error ? error.message : "Photo upload failed.");
+        } finally {
+            setPhotoUploading(false);
+        }
+    };
+
     return (
         <div className=" bg-slate-200 py-6 px-4 print:bg-white print:p-0">
             {/* Print Button (Hidden on Print) */}
@@ -57,8 +95,36 @@ export default function StudentAdmissionPage({ student }) {
                             <h1 className="text-2xl font-bold">Student Admission Form</h1>
                             <p className="text-sm text-cyan-100">Computer Training Center</p>
                         </div>
-                        <div className="w-24 h-28 bg-white text-slate-500 rounded flex items-center justify-center text-xs text-center p-2">
-                            Passport Photo
+                        <div>
+                            <div className="relative w-24 h-28 overflow-hidden rounded bg-white text-slate-500 flex items-center justify-center text-xs text-center">
+                                {photoUrl ? (
+                                    <img
+                                        src={photoUrl}
+                                        alt="Student passport photo"
+                                        className="absolute inset-0 h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <span className="p-2">Passport Photo</span>
+                                )}
+                                <label className="absolute inset-0 flex items-end justify-center cursor-pointer print:hidden">
+                                    <span className="w-full bg-black/70 px-1 py-1 text-[10px] text-white">
+                                        {photoUploading ? "Uploading..." : photoUrl ? "Change photo" : "Choose photo"}
+                                    </span>
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={handlePhotoChange}
+                                        disabled={photoUploading}
+                                        aria-label="Upload student passport photo"
+                                        className="sr-only"
+                                    />
+                                </label>
+                            </div>
+                            {photoError && (
+                                <p className="mt-1 max-w-24 text-[10px] text-red-600 print:hidden" role="alert">
+                                    {photoError}
+                                </p>
+                            )}
                         </div>
                     </div>
 

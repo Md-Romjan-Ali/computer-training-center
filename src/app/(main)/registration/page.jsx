@@ -16,13 +16,62 @@ export default function AdmissionRegistrationPage() {
   const { setStudentData } = useStudentData();
   const [submissionMessage, setSubmissionMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const [photoUploadError, setPhotoUploadError] = useState('');
+
+  const handlePhotoChange = async (event) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+
+    if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+      setPhotoUploadError('Choose an image file no larger than 5 MB.');
+      return;
+    }
+
+    setPhotoUploadError('');
+    setIsUploadingPhoto(true);
+
+    const uploadData = new FormData();
+    uploadData.append('image', file);
+
+    try {
+      const response = await fetch('/api/upload-image', {
+        method: 'POST',
+        body: uploadData,
+      });
+      const result = await response.json();
+
+      if (!response.ok || typeof result.url !== 'string') {
+        throw new Error(result.error || 'Photo upload failed.');
+      }
+
+      setPhotoUrl(result.url);
+    } catch (error) {
+      setPhotoUploadError(
+        error instanceof Error ? error.message : 'Photo upload failed.'
+      );
+    } finally {
+      setIsUploadingPhoto(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isUploadingPhoto) {
+      setSubmissionMessage('Please wait for the photo upload to finish.');
+      return;
+    }
+
     const form = e.target;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
+    if (photoUrl) {
+      data.photoUrl = photoUrl;
+    }
     setIsSubmitting(true);
     setSubmissionMessage('');
 
@@ -218,6 +267,43 @@ export default function AdmissionRegistrationPage() {
                     />
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Applicant Photo */}
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex h-32 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300">
+                {photoUrl ? (
+                  <img
+                    src={photoUrl}
+                    alt="Applicant passport photo"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="p-2">Passport photo preview</span>
+                )}
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="applicantPhoto" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Applicant Passport Photo <span className="font-normal text-slate-500">(optional)</span>
+                </label>
+                <input
+                  id="applicantPhoto"
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoChange}
+                  disabled={isUploadingPhoto}
+                  aria-describedby="photoUploadStatus"
+                  className="block w-full text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-600 file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-cyan-700 disabled:opacity-60 dark:text-slate-300 print:hidden"
+                />
+                <p id="photoUploadStatus" role="status" className="text-xs text-slate-500 dark:text-slate-400 print:hidden">
+                  {isUploadingPhoto ? 'Uploading photo...' : 'Select an image up to 5 MB.'}
+                </p>
+                {photoUploadError && (
+                  <p role="alert" className="text-xs text-red-600 print:hidden">
+                    {photoUploadError}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -429,11 +515,17 @@ export default function AdmissionRegistrationPage() {
               )}
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isUploadingPhoto}
                 className="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-base font-semibold text-white bg-cyan-500 hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition-all duration-200 active:scale-[0.99]"
               >
                 <FaCheckCircle className="w-5 h-5" />
-                <span>{isSubmitting ? 'Submitting...' : 'Submit Student Application'}</span>
+                <span>
+                  {isUploadingPhoto
+                    ? 'Uploading photo...'
+                    : isSubmitting
+                      ? 'Submitting...'
+                      : 'Submit Student Application'}
+                </span>
               </button>
             </div>
 
