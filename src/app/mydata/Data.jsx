@@ -49,7 +49,7 @@ export default function StudentAdmissionPage({ student }) {
             </div>
 
             {/* A4 Page Box */}
-            <div className="w-full max-w-[210mm] min-h-[297mm] mx-auto bg-white text-slate-900 shadow-lg p-7 flex flex-col justify-between print:shadow-none print:p-6">
+            <div className="data-print-page w-full max-w-[210mm] min-h-[297mm] mx-auto bg-white text-slate-900 shadow-lg p-7 flex flex-col justify-between print:shadow-none print:p-6">
                 <div>
                     {/* Top Header */}
                     <div className="bg-cyan-600 text-white p-5 rounded-lg mb-5 flex items-center justify-between">
@@ -140,9 +140,33 @@ export default function StudentAdmissionPage({ student }) {
             <style jsx global>{`
         @page {
           size: A4;
-          margin: 8mm;
+          margin: 0;
         }
         @media print {
+          html,
+          body {
+            width: 210mm;
+            height: 297mm;
+            margin: 0;
+            padding: 0;
+          }
+
+          body {
+            display: block;
+            min-height: 0;
+          }
+
+          .data-print-page {
+            box-sizing: border-box;
+            width: 210mm;
+            max-width: none;
+            height: 297mm;
+            min-height: 0;
+            margin: 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+          }
+
           body {
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
