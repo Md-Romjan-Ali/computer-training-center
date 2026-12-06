@@ -146,9 +146,8 @@ export default function AdmissionRegistrationPage() {
                   >
                     <option value="">-- Choose Course --</option>
                     <option value="office_application">Computer Office Application</option>
-                    <option value="graphics_design">Graphics Design & Multimedia</option>
-                    <option value="web_development">Web Development & Software</option>
-                    <option value="hardware_troubleshooting">Hardware & Troubleshooting</option>
+                    <option value="graphics_design">Graphics Design </option>
+                    <option value="web_development">Diploma In Computer Sceince & Technology</option>
                   </select>
                 </div>
 
@@ -262,7 +261,6 @@ export default function AdmissionRegistrationPage() {
                       id="nidOrBirth"
                       name="nidOrBirth"
                       type="text"
-                      required
                       placeholder="NID or Birth Reg Number"
                       className="mt-1 block w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 text-sm"
                     />

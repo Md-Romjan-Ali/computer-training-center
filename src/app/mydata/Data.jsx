@@ -9,34 +9,7 @@ export default function StudentAdmissionPage({ student }) {
     const [photoError, setPhotoError] = useState("");
     const [photoUploading, setPhotoUploading] = useState(false);
     console.log(params, 'from student dat apage params');
-    // Replace this demo data with data fetched from your server
-    // const student = {
-    //     courseName: 'office_application',
-    //     courseDuration: '3_months',
-    //     fullName: 'Md Rhul amin',
-    //     fatherName: 'Md Romjan Ali',
-    //     motherName: 'Md Romjan Ali',
-    //     dob: '2026-11-28',
-    //     nidOrBirth: '16545212154',
-    //     exam_1: 'JSC / Equivalent',
-    //     institution_jsc: '',
-    //     board_jsc: '',
-    //     year_jsc: '',
-    //     result_jsc: '',
-    //     exam_2: 'SSC / Equivalent',
-    //     institution_ssc: '',
-    //     board_ssc: '',
-    //     year_ssc: '',
-    //     result_ssc: '',
-    //     exam_3: 'HSC / Equivalent',
-    //     institution_hsc: '',
-    //     board_hsc: '',
-    //     year_hsc: '',
-    //     result_hsc: '',
-    //     address: 'ghorjaripa  sreebordi sherpur',
-    //     studentMobile: '01933067486',
-    //     guardianMobile: '01933067486',
-    // };
+
     console.log(student, 'from data page');
 
     const handlePhotoChange = async (event) => {
