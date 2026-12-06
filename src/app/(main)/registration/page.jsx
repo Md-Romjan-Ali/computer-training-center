@@ -194,11 +194,12 @@ export default function AdmissionRegistrationPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="fullName" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <label htmlFor="fullNameBangla" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                       Applicant's Full Name (বাংলা) <span className="text-red-500">*</span>
                     </label>
                     <input
-                      name="fullName"
+                      id="fullNameBangla"
+                      name="fullNameBangla"
                       type="text"
                       required
                       placeholder="Enter full name in block letters"
